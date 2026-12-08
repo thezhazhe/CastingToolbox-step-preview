@@ -1,0 +1,22 @@
+{
+  "id": "campbell_gating_flow_area",
+  "title": "Campbell：流量与进浇面积（速算核心）",
+  "keywords": ["Campbell", "流量", "内浇口面积", "质量流率", "A=Q/v", "速算", "浇注系统"],
+  "evidence": "ENGINEERING_REFERENCE",
+  "content": {
+    "rule": "总内浇口面积 = 设计质量流率 × 500/1000 规则；设计质量流率 = 平均 × 1.95。",
+    "mechanism": "规则由 A=Q/v 取整；设计速度用于校验；固定基础比例 1:1:4；物理口数只分配单口。",
+    "parameter": {
+      "主方法": "轻合金 1000 / 重合金 500 mm²/(kg/s)，按设计流量",
+      "速度校验": "设计速度 vs 材料限值；超限自动放大；平均速度仅参考",
+      "精算": "铝约 800 / 重约 360（未取整）；规则留余量",
+      "出处": "12.4.3（译稿行 11004-11007）；13.7（行 11880 附近）"
+    },
+    "check": [
+      "主显示设计速度；平均速度参考；限值来源分列。",
+      "目标 1:1:4；物理口数只分配单口；实际比例按 5mm 取整另列。"
+    ],
+    "notes": "1.95 是原著设计流量近似系数，不是精确仿真。"
+  },
+  "reference": { "book": "Complete Casting Handbook", "chapter": "12.4.3 Ingates: total area", "author": "John Campbell", "kind": "book", "school": "Campbell", "method": "Campbell Gating" }
+}

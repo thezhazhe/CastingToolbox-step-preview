@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Casting Toolbox · 铸造工具箱</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ===== 侧边栏 ===== -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 108 108" width="38" height="38">
+          <defs>
+            <linearGradient id="ctTile" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#101A33"/><stop offset="1" stop-color="#0B101F"/>
+            </linearGradient>
+            <linearGradient id="ctLett" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#E2E8F0"/><stop offset="0.55" stop-color="#60A5FA"/><stop offset="1" stop-color="#34D399"/>
+            </linearGradient>
+            <linearGradient id="ctBar" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="100" height="100" rx="24" fill="url(#ctTile)"/>
+          <rect x="4" y="4" width="100" height="100" rx="24" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <text x="54" y="62" text-anchor="middle" font-family="Bahnschrift, Arial, sans-serif" font-size="46" font-weight="700" fill="url(#ctLett)" letter-spacing="0.5">Cx</text>
+          <rect x="30" y="76" width="48" height="6" rx="3" fill="url(#ctBar)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-title">Casting Toolbox</div>
+        <div class="logo-sub" data-i18n="app.subtitle">开源铸造工具箱</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="home" data-i18n-title="nav.homeTitle" title="首页">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+        <span data-i18n="nav.home">首页</span>
+      </button>
+      <button class="nav-item" data-view="calculators" data-i18n-title="nav.calculatorsTitle" title="计算工具">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="7.5" x2="15" y2="7.5"/><line x1="9" y1="11.5" x2="9" y2="11.5"/><line x1="12.5" y1="11.5" x2="12.5" y2="11.5"/><line x1="16" y1="11.5" x2="16" y2="11.5"/><line x1="9" y1="15.5" x2="9" y2="15.5"/><line x1="12.5" y1="15.5" x2="12.5" y2="15.5"/><line x1="16" y1="15.5" x2="16" y2="15.5"/></svg>
+        <span data-i18n="nav.calculators">计算工具</span>
+      </button>
+      <button class="nav-item" data-view="knowledge" data-i18n-title="nav.knowledgeTitle" title="知识库" id="navKnowledge" hidden>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-i18n="nav.knowledge">知识库</span>
+      </button>
+      <button class="nav-item" data-view="designCenter" data-i18n-title="nav.designCenterTitle" title="铸造工艺设计中心：导入 STL → 自动分析 → 工艺计算">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span data-i18n="nav.designCenter">工艺设计中心</span>
+      </button>
+      <!-- PHASE 93（93.txt §四）：工艺检测中心成为独立第五栏目。
+           「试用中」是**正常功能的能力范围说明**，不是错误状态（§十九），故用中性灰标签，不用警告色。 -->
+      <button class="nav-item" data-view="inspection" data-i18n-title="nav.inspectionTitle" title="工艺检测中心：检查已经完成的铸造工艺设计" hidden>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.6 15.6 21 21"/><path d="m7.6 10.7 2.2 2.2 3.8-4.3"/></svg>
+        <span data-i18n="nav.inspection">工艺检测中心</span><span class="nav-trial" data-i18n="nav.trial">试用中</span>
+      </button>
+      <button class="nav-item" data-view="donate" data-i18n-title="nav.donateTitle" title="支持与资源">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.8s-7.5-4.9-9.5-9.5C1 7.6 3.2 5 6 5c2 0 3.5 1.2 4.5 2.7L12 9l1.5-1.3C14.5 6.2 16 5 18 5c2.8 0 5 2.6 3.5 6.3-2 4.6-9.5 9.5-9.5 9.5z"/></svg>
+        <span data-i18n="nav.donate">支持与资源</span>
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="version"><b id="appVersion">v2.1.0</b><span data-i18n="app.versionSuffix"> · 完全离线 · 数据本地</span></div>
+      <div class="sf-about">
+        <div class="sf-group sf-links">
+          <div class="sf-group-title" data-i18n="app.group.product">产品与下载</div>
+          <div class="sf-linkline">
+            <span class="sf-k" data-i18n="app.online">🌐 在线使用</span>
+            <a href="https://thezhazhe.github.io/CastingToolbox/" target="_blank" rel="noopener noreferrer" data-i18n="app.link.online">打开在线版</a>
+          </div>
+          <div class="sf-linkline">
+            <span class="sf-k" data-i18n="app.github">💻 GitHub 项目</span>
+            <a href="https://github.com/thezhazhe/CastingToolbox" target="_blank" rel="noopener noreferrer" data-i18n="app.link.github">打开 GitHub 项目</a>
+          </div>
+          <div class="sf-linkline sf-subtle">
+            <span class="sf-k" data-i18n="app.release">发布版本</span>
+            <a href="https://github.com/thezhazhe/CastingToolbox/releases" target="_blank" rel="noopener noreferrer" data-i18n="app.link.release">查看 Releases</a>
+          </div>
+        </div>
+        <div class="sf-group">
+          <div class="sf-group-title" data-i18n="app.group.contact">作者与联系</div>
+          <div class="sf-line" data-i18n="app.author">🧑‍💻 作者：感谢每一天的生活</div>
+          <div class="sf-line">📮 <a href="mailto:320451242@QQ.COM">320451242@QQ.COM</a></div>
+          <div class="sf-line">📮 <a href="mailto:THEZHAZHE@gmail.com">THEZHAZHE@gmail.com</a></div>
+        </div>
+        <div class="sf-group">
+          <div class="sf-group-title" data-i18n="app.group.community">社区</div>
+          <div class="sf-line" data-i18n="app.qq">💬 QQ 交流群：1106396422</div>
+          <div class="sf-line" data-i18n="app.wechat">📱 微信公众号：铸造工具箱</div>
+          <div class="sf-note" data-i18n="app.communityNote">加入 QQ 群或关注微信公众号，可了解产品更新动态，并获取国内下载方式与使用帮助。</div>
+        </div>
+        <div class="sf-group">
+          <div class="sf-group-title" data-i18n="app.group.openSource">开源声明</div>
+          <div class="sf-line sf-mit" data-i18n="app.mit">💚 免费开源（MIT）· 永久免费</div>
+        </div>
+      </div>
+      <button class="dev-badge" id="devBadge" hidden data-i18n-title="dev.lockTitle" title="退出开发者模式" data-i18n="dev.unlocked">🔓 开发者已解锁 · 点击锁定</button>
+    </div>
+  </aside>
+
+  <!-- ===== 主区 ===== -->
+  <div class="main">
+    <header class="topbar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="globalSearch" class="search-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="search.placeholder" placeholder="搜索材料、缺陷、标准、公式、计算工具…">
+      </div>
+      <div class="topbar-actions">
+        <!-- PHASE 72：界面语言切换（zh-CN / en-US）——当前语言高亮，点击立即切换、无需刷新 -->
+        <div class="lang-switch" id="langSwitch" role="group" data-i18n-title="lang.switchTitle" title="界面语言 / UI Language">
+          <button type="button" class="lang-btn on" data-lang="zh-CN" data-i18n="lang.zh">中文</button>
+          <button type="button" class="lang-btn" data-lang="en-US" data-i18n="lang.en">English</button>
+        </div>
+        <button class="btn btn-ghost icon-btn" id="themeBtn" data-i18n-title="topbar.theme" title="主题：自动 / 亮色 / 暗色" data-i18n-aria="topbar.themeAria" aria-label="切换主题"></button>
+        <button class="btn btn-ghost icon-btn" id="devLockBtn" data-i18n-title="dev.lockTitle" title="退出开发者模式" data-i18n-aria="dev.lockTitle" aria-label="退出开发者模式" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="btn btn-ghost" id="btnGuide" data-i18n-title="topbar.guideTitle" title="使用指南" data-i18n="topbar.guide">使用指南</button>
+        <button class="btn btn-ghost" id="btnAbout" data-i18n-title="topbar.aboutTitle" title="关于与许可" data-i18n="topbar.about">关于</button>
+        <button class="btn btn-ghost" id="btnSource" data-i18n-title="topbar.feedbackTitle" title="查看源码 / 反馈" data-i18n="topbar.feedback">反馈</button>
+      </div>
+    </header>
+
+    <!-- ===== 生产场景条（向导完成自动保存 · 计算器自动预填） ===== -->
+    <div class="ctx-bar" id="ctxBar" hidden>
+      <span class="ctx-label" data-i18n="ctx.title">🎯 生产场景</span>
+      <div class="ctx-chips" id="ctxChips"></div>
+      <div class="ctx-actions">
+        <button class="btn btn-ghost" id="ctxEdit" data-i18n-title="ctx.editTitle" title="编辑生产场景" data-i18n="ctx.edit">✎ 编辑</button>
+        <button class="btn btn-ghost" id="ctxClear" data-i18n-title="ctx.clearTitle" title="清除生产场景" data-i18n="ctx.clear">🗑 清除</button>
+      </div>
+    </div>
+
+    <div class="view" id="view"><!-- 视图由 app.js 渲染 --></div>
+  </div>
+
+</div>
+
+<!-- ===== 反馈弹窗 ===== -->
+<div class="modal-overlay" id="feedbackModal" hidden>
+  <div class="modal" style="max-width:500px">
+    <button class="modal-close" data-close-modal data-i18n-aria="common.close" aria-label="关闭">✕</button>
+    <div class="modal-head"><div class="modal-title" data-i18n="feedback.title">💬 反馈与建议</div></div>
+    <div class="donate-heart" data-i18n-html="feedback.body">
+      <p>👋 你好，谢谢你在使用 <b>Casting Toolbox</b>。这个工具箱完全开源、永久免费。</p>
+      <p>如果你发现 bug、数据错误，或希望新增功能，欢迎通过以下任一方式反馈：</p>
+      <p><b>GitHub Issues：</b><a href="https://github.com/thezhazhe/CastingToolbox/issues" target="_blank" rel="noopener noreferrer">github.com/thezhazhe/CastingToolbox/issues</a><br>
+         <b>邮箱：</b><a href="mailto:320451242@QQ.COM">320451242@QQ.COM</a></p>
+      <p>请尽量附上：使用的工具或页面 / 输入了什么 / 期望得到什么 / 实际得到什么；有截图、报错文本或可复现步骤更好。请勿上传含保密信息的模型或数据，除非已获授权。</p>
+      <p>本工具不会自动上传模型、计算结果或本地文件；反馈只通过你手动选择的 GitHub 或邮箱发送。</p>
+      <p>每一条反馈我都会认真看。再次谢谢你，愿咱们的铸造行业越走越亮 🌟</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 关于 / 许可弹窗 ===== -->
+<div class="modal-overlay" id="aboutModal" hidden>
+  <div class="modal" style="max-width:560px">
+    <button class="modal-close" data-close-about data-i18n-aria="common.close" aria-label="关闭">✕</button>
+    <div class="modal-head"><div class="modal-title" data-i18n="about.title">📄 关于 Casting Toolbox</div></div>
+    <div class="donate-heart" style="font-size:.86rem;line-height:1.8" data-i18n-html="about.body">
+      <p>🧑‍💻 <b>作者：</b>感谢每一天的生活<br>
+         📮 <b>联系：</b>320451242@QQ.COM · THEZHAZHE@gmail.com<br>
+         🏷️ <b>版本：</b>v2.1.0 · 完全离线 · 数据全部在本地，不上传任何服务器</p>
+      <p><b>Casting Toolbox</b> 是完全开源、免费的轻量化铸造工程辅助工具，面向铸造工艺设计和现场工程计算。它位于 Excel 和专业铸造仿真软件之间：提供日常计算、STL 几何辅助分析和可追溯的工程参考，不替代 CAE 或完整工艺设计。</p>
+      <p><b>主要功能：</b>15 个计算器（浇注系统、冒口、冷铁、开箱、收缩、加工余量、公差、结构工艺性、配料、出品率等）；工艺设计中心（STL → 几何/热结 → 冒口/浇注 → 结果）；172 条带出处与可信度标记的知识卡。</p>
+      <p><b>使用边界：</b>结果是工程辅助参考；不同功能适用条件不同。材料、铸型、浇注、孕育、设备和生产数据仍需工程师确认，投产前请做首件/试浇验证。</p>
+      <p><b>项目与许可：</b><a href="https://github.com/thezhazhe/CastingToolbox" target="_blank" rel="noopener noreferrer">GitHub 项目</a> · <a href="https://github.com/thezhazhe/CastingToolbox/releases" target="_blank" rel="noopener noreferrer">Releases</a> · <b>MIT 许可</b>（见 LICENSE）。使用、修改、分发请保留版权与作者署名；作者请求：禁止将本工具或其修改版直接打包进商业收费产品转售牟利。工厂/个人内部生产使用允许。</p>
+      <p><b>第三方组件：</b>可选的 STEP/STP 导入使用 occt-wasm 5.24.1、Open CASCADE Technology（LGPL-2.1 WITH OCCT-exception-1.0）和 RapidJSON；准确版本、源码位置和许可证文本见 <a href="third-party-notices.html" target="_blank" rel="noopener noreferrer">第三方开源组件与许可</a>。项目自身代码采用 MIT 许可。</p>
+      <p><b>反馈：</b><a href="https://github.com/thezhazhe/CastingToolbox/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> · 320451242@QQ.COM</p>
+      <p>⚠️ <b>免责声明：</b>本工具按“现状”提供；作者不对其正确性或任何使用后果承担责任。推荐结果请结合本厂工艺复核。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 使用指南（情境弹窗，内容由 js/views/guide.js 渲染） ===== -->
+<div class="modal-overlay" id="guideModal" hidden>
+  <div class="modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div id="guideRoot"></div>
+  </div>
+</div>
+
+<!-- ===== 二维码放大层（「支持与资源」页的二维码由此放大，73.txt） ===== -->
+<div class="lightbox-overlay" id="qrLightbox" hidden>
+  <button class="lightbox-close" data-close-lightbox data-i18n-aria="common.close" aria-label="关闭">✕</button>
+  <img class="lightbox-img" src="assets/alipay_qr.png" data-i18n-alt="收款码放大" alt="收款码放大">
+  <div class="lightbox-tip" data-i18n="donate.lightboxTip">点击任意处关闭 · 金额随意 ☕</div>
+</div>
+
+<!-- ===== 生产场景编辑弹窗 ===== -->
+<div class="modal-overlay" id="ctxModal" hidden>
+  <div class="modal" style="max-width:420px">
+    <button class="modal-close" data-close-ctx data-i18n-aria="common.close" aria-label="关闭">✕</button>
+    <div class="modal-head"><div class="modal-title" data-i18n="ctx.title">🎯 生产场景</div></div>
+    <p class="field-hint" style="line-height:1.7;margin:4px 0 14px" data-i18n="ctx.modalHint">记下你的生产场景（材料 / 造型线 / 生产方式 / 铸造方法）后：计算工具自动预填材质，搜索结果优先匹配场景卡片。工艺向导完成也会自动写入。</p>
+    <div class="field" style="margin-bottom:12px">
+      <label class="field-label" data-i18n="ctx.material">🔩 材料</label>
+      <div class="f-row"><select class="field-select" id="ctxMaterial"><option value="" data-i18n="ctx.unspecified">不指定</option></select></div>
+    </div>
+    <div class="field-grid2">
+      <div class="field"><label class="field-label" data-i18n="ctx.line">📐 造型线</label><div class="f-row"><select class="field-select" id="ctxLine"><option value="" data-i18n="ctx.unspecified">不指定</option><option value="垂直线" data-i18n="垂直线">垂直线</option><option value="水平线" data-i18n="水平线">水平线</option></select></div></div>
+      <div class="field"><label class="field-label" data-i18n="ctx.prod">🏭 生产方式</label><div class="f-row"><select class="field-select" id="ctxProd"><option value="" data-i18n="ctx.unspecified">不指定</option><option value="自动线" data-i18n="自动线">自动线</option><option value="手工线" data-i18n="手工线">手工线</option></select></div></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label class="field-label" data-i18n="ctx.method">⚙️ 铸造方法</label>
+      <div class="f-row"><select class="field-select" id="ctxMethod"><option value="" data-i18n="ctx.unspecified">不指定</option><option value="砂型" data-i18n="砂型">砂型</option><option value="金属型" data-i18n="金属型">金属型</option><option value="3D打印" data-i18n="3D打印">3D打印</option></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="ctxCancel" style="flex:1" data-i18n="common.cancel">取消</button>
+      <button class="btn btn-primary" id="ctxSave" style="flex:1" data-i18n="common.save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 开发者解锁弹窗 ===== -->
+<div class="modal-overlay" id="devModal" hidden>
+  <div class="modal" style="max-width:360px">
+    <button class="modal-close" data-close-dev data-i18n-aria="common.close" aria-label="关闭">✕</button>
+    <div class="modal-head"><div class="modal-title" data-i18n="dev.title">🔓 开发者解锁</div></div>
+    <p class="field-hint" style="line-height:1.7;margin:4px 0 14px" data-i18n-html="dev.hint">工艺资料库三级树仅供后台维护浏览。<br>输入开发者密码解锁：</p>
+    <input class="field-input" id="devPass" type="password" data-i18n-placeholder="dev.passPlaceholder" placeholder="请输入密码" autocomplete="off" style="width:100%">
+    <div class="field-error" id="devErr" style="min-height:18px;margin-top:6px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="devCancel" style="flex:1" data-i18n="common.cancel">取消</button>
+      <button class="btn btn-primary" id="devConfirm" style="flex:1" data-i18n="dev.unlock">解锁</button>
+    </div>
+  </div>
+</div>
+
+<!-- three.js 模块映射（本地 vendor，完全离线） -->
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/","three-mesh-bvh":"./vendor/mesh-bvh.module.js"}}</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "campbell_quick_rule_500_1000",
+  "title": "Campbell：500 / 1000 快速规则",
+  "keywords": ["Campbell", "快速规则", "500", "1000", "mm²/(kg/s)", "内浇口面积", "设计流量"],
+  "evidence": "ENGINEERING_REFERENCE",
+  "content": {
+    "rule": "总内浇口面积 = 设计质量流率 × 规则值：轻合金 1000、重合金 500 mm²/(kg/s)。设计质量流率 = 平均质量流率 × 1.95。",
+    "mechanism": "规则由 A=Q/v 按密度和临界速度取整：铝约 800 取整 1000；铁/钢/铜约 360~450 取整 500。取整留有安全余量。",
+    "parameter": {
+      "轻合金": "1000 mm²/(kg/s)（铝；临界约 0.5 m/s 基准）",
+      "重合金": "500 mm²/(kg/s)（灰铁/球铁/钢/铜；临界约 0.4 m/s 基准）",
+      "材料映射": "灰铁/球铁/钢/铜 500；铝 1000；未知材料按 500。",
+      "出处": "12.4.3（译稿行 11004-11007）；设计流量 13.7（行 11880 附近）"
+    },
+    "check": [
+      "面积按设计流量计算，不是平均流量。",
+      "速度用设计速度校验；平均速度仅参考；限值来源按材料标注。"
+    ]
+  },
+  "reference": { "book": "Complete Casting Handbook", "chapter": "12.4.3 Ingates: total area", "author": "John Campbell", "kind": "book", "school": "Campbell", "method": "Campbell Gating" }
+}

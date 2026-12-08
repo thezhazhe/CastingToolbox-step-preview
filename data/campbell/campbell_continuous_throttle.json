@@ -1,0 +1,20 @@
+{
+  "id": "campbell_continuous_throttle",
+  "title": "Campbell：摩擦与持续节流（连续节流）",
+  "keywords": ["Campbell", "持续节流", "连续节流", "局部节流口", "摩擦", "自然加压"],
+  "evidence": "ENGINEERING_REFERENCE",
+  "content": {
+    "rule": "不设局部节流口；整个充型系统让金属液贴壁、处处微加压（连续节流）。",
+    "mechanism": "有压系统在内浇口节流，金属射入型腔；无压系统横浇道半充满、卷气。自然加压靠全长摩擦产生背压并排净空气。",
+    "parameter": {
+      "要点": "全系统贴壁、微加压",
+      "限制": "自然加压不减速；直浇道底部速度高（原著算例约 2.4 m/s），需独立减速件",
+      "出处": "13.4（译稿行 11832-11833）；水力学损失系数累加被否：11 章（行 10402-10408）"
+    },
+    "check": [
+      "1:1 不是“逐渐加压”；本工具按全长持续摩擦/节流理解。",
+      "约 2.4 m/s 是原著算例语境，不是对所有材料的预测；具体速度按工具的设计速度。"
+    ]
+  },
+  "reference": { "book": "Complete Casting Handbook", "chapter": "13.4 'A continuous throttle' + Ch.11 methodology statement", "author": "John Campbell", "kind": "book", "school": "Campbell", "method": "Campbell Gating" }
+}

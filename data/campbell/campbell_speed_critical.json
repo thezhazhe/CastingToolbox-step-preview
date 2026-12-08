@@ -1,0 +1,23 @@
+{
+  "id": "campbell_speed_critical",
+  "title": "Campbell：0.5 / 1.0 m/s 速度与临界速度",
+  "keywords": ["Campbell", "临界速度", "0.5 m/s", "1.0 m/s", "1.2 m/s", "卷吸", "落差", "内浇口速度"],
+  "evidence": "ENGINEERING_REFERENCE",
+  "content": {
+    "rule": "内浇口速度：0.5 m/s 最安全；作者允许到 1.0，绝不超过 1.2。",
+    "mechanism": "超过临界速度会卷吸表面氧化膜；实际浇注系统落差远超临界，需要减速件。",
+    "parameter": {
+      "临界速度": "铁/钢/铜约 0.4；铝约 0.5（10.2/表 2.2）",
+      "安全线": "0.5；作者倾向 ≤1.0",
+      "警戒线": "铝 >1.2 常出问题",
+      "落差": "70mm≈1.2；100mm≈1.4 需过滤器；>200mm≈2 必卷吸",
+      "出处": "10.2 规则 2 / 11.2-11.3 / 12.4.3（译稿行 8598-8599、10314、10993）"
+    },
+    "check": [
+      "灰铁 1.0 = 项目上限（原著临界约 0.4，参考）；球铁 0.5 = 项目/工程参考；铜 0.5 = 工程参考；钢 0.5 = Campbell 算例；铝 0.5 = Campbell 明确。",
+      "具体材料按工具当前限值；不要把参考值当统一标准。"
+    ],
+    "notes": "临界落差书中有 3 套数值（表 2.2 / 10.2 / 12.2）；引用时注明口径。"
+  },
+  "reference": { "book": "Complete Casting Handbook", "chapter": "10.2 Rule 2 + 11.2/11.3 + 12.4.3", "author": "John Campbell", "kind": "book", "school": "Campbell", "method": "Campbell Gating" }
+}
